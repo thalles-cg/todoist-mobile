@@ -16,9 +16,14 @@ type NewTaskData = {
   labels: string[];
 };
 
+type EditableTaskData = Partial<
+  Pick<Task, 'title' | 'description' | 'priority' | 'dueDate'>
+>;
+
 type TaskContextData = {
   tasks: Task[];
   addTask: (taskData: NewTaskData) => void;
+  updateTask: (id: string, updates: EditableTaskData) => void;
 };
 
 type TaskProviderProps = {
@@ -40,8 +45,18 @@ export function TaskProvider({ children }: TaskProviderProps) {
     setTasks((currentTasks) => [...currentTasks, newTask]);
   }
 
+  function updateTask(id: string, updates: EditableTaskData) {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === id
+          ? { ...task, ...updates }
+          : task
+      )
+    );
+  }
+
   return (
-    <TaskContext.Provider value={{ tasks, addTask }}>
+    <TaskContext.Provider value={{ tasks, addTask, updateTask }}>
       {children}
     </TaskContext.Provider>
   );

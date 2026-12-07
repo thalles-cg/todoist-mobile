@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
 import { Task } from '../types/Task';
 
 type TaskItemProps = {
@@ -14,7 +16,10 @@ const priorityColors = {
 
 export default function TaskItem({ task }: TaskItemProps) {
   return (
-    <View style={styles.container}>
+    <Pressable
+      style={styles.container}
+      onPress={() => router.push(`/tarefas/${task.id}`)}
+    >
       <View
         style={[
           styles.priorityIndicator,
@@ -44,7 +49,7 @@ export default function TaskItem({ task }: TaskItemProps) {
           </Text>
         )}
       </View>
-    </View>
+    </Pressable>
   );
 }
 
