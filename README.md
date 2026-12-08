@@ -54,8 +54,6 @@ Funcionalidades:
 
 ## Capturas de tela
 
-As imagens abaixo devem ser adicionadas ao diretório `screenshots/` na raiz do projeto.
-
 ### Tela Entrada
 
 ![Tela principal com a lista de tarefas](screenshots/tela-inicial.png)
