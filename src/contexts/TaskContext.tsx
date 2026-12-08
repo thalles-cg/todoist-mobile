@@ -17,7 +17,7 @@ type NewTaskData = {
 };
 
 type EditableTaskData = Partial<
-  Pick<Task, 'title' | 'description' | 'priority' | 'dueDate'>
+  Pick<Task, 'title' | 'description' | 'priority' | 'dueDate' | 'completed'>
 >;
 
 type TaskContextData = {

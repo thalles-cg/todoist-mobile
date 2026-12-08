@@ -19,6 +19,7 @@ const navigationItems = [
 
 export default function HomeScreen() {
   const { tasks } = useTasks();
+  const pendingTasks = tasks.filter((task) => !task.completed);
 
   return (
     <View style={styles.container}>
@@ -38,7 +39,7 @@ export default function HomeScreen() {
 
       {tasks.length > 0 ? (
         <FlatList
-          data={tasks}
+          data={pendingTasks}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => <TaskItem task={item} />}
           contentContainerStyle={styles.list}

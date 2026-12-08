@@ -1,6 +1,13 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRef, useState } from 'react';
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  Text
+} from 'react-native';
 
+import { useTasks } from '../contexts/TaskContext';
 import { Task } from '../types/Task';
 
 type TaskItemProps = {
@@ -15,25 +22,63 @@ const priorityColors = {
 };
 
 export default function TaskItem({ task }: TaskItemProps) {
+  const { updateTask } = useTasks();
+  const [showCheckmark, setShowCheckmark] = useState(false);
+
+  const fadeAnim = useRef(new Animated.Value(1)).current;
+
+  function completeTask() {
+    if (task.completed || showCheckmark) {
+      return;
+    }
+
+    setShowCheckmark(true);
+
+    setTimeout(() => {
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 350,
+        useNativeDriver: true,
+      }).start(() => {
+        updateTask(task.id, {
+          completed: true,
+        });
+      });
+    }, 500);
+  }
+
   return (
-    <Pressable
-      style={styles.container}
-      onPress={() => router.push(`/tarefas/${task.id}`)}
+    <Animated.View
+      style={[
+        styles.container,
+        {
+          opacity: fadeAnim,
+        },
+      ]}
     >
-      <View
+      <Pressable
         style={[
           styles.priorityIndicator,
-          { borderColor: priorityColors[task.priority] },
+          {
+            borderColor: priorityColors[task.priority],
+            backgroundColor: showCheckmark
+              ? priorityColors[task.priority]
+              : 'transparent',
+          },
         ]}
-      />
+        onPress={completeTask}
+        disabled={showCheckmark}
+      >
+        {showCheckmark && (
+          <Text style={styles.checkmark}>✓</Text>
+        )}
+      </Pressable>
 
-      <View style={styles.content}>
-        <Text
-          style={[
-            styles.title,
-            task.completed && styles.completedText,
-          ]}
-        >
+      <Pressable
+        style={styles.content}
+        onPress={() => router.push(`/tarefas/${task.id}`)}
+      >
+        <Text style={styles.title}>
           {task.title}
         </Text>
 
@@ -48,8 +93,8 @@ export default function TaskItem({ task }: TaskItemProps) {
             {task.dueDate}
           </Text>
         )}
-      </View>
-    </Pressable>
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -68,9 +113,17 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     marginRight: 12,
     marginTop: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkmark: {
+    color: '#1F1F1F',
+    fontSize: 12,
+    fontWeight: '700',
   },
   content: {
     flex: 1,
+    minWidth: 0,
   },
   title: {
     color: '#E8E8E8',
@@ -85,9 +138,5 @@ const styles = StyleSheet.create({
     color: '#808080',
     fontSize: 12,
     marginTop: 7,
-  },
-  completedText: {
-    textDecorationLine: 'line-through',
-    color: '#808080',
   },
 });
