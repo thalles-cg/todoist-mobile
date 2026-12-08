@@ -7,18 +7,12 @@ import {
   Text
 } from 'react-native';
 
+import { priorityColors } from '../constants/task';
 import { useTasks } from '../contexts/TaskContext';
 import { Task } from '../types/Task';
 
 type TaskItemProps = {
   task: Task;
-};
-
-const priorityColors = {
-  1: '#D1453B',
-  2: '#EB8909',
-  3: '#246FE0',
-  4: '#808080',
 };
 
 export default function TaskItem({ task }: TaskItemProps) {

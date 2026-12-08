@@ -12,15 +12,10 @@ import {
   View,
 } from 'react-native';
 
+import PriorityOptions from '../../components/PriorityOptions';
+import { priorityColors } from '../../constants/task';
 import { useTasks } from '../../contexts/TaskContext';
 import { Priority } from '../../types/Task';
-
-const priorityColors: Record<Priority, string> = {
-  1: '#D1454B',
-  2: '#EB8909',
-  3: '#246FE0',
-  4: '#808080',
-};
 
 export default function NewTaskScreen() {
   const { addTask } = useTasks();
@@ -161,26 +156,7 @@ export default function NewTaskScreen() {
 
           {showPriorities && (
             <View style={styles.priorityMenu}>
-              {([1, 2, 3, 4] as Priority[]).map((value) => (
-                <Pressable
-                  key={value}
-                  style={styles.priorityOption}
-                  onPress={() => handleSelectPriority(value)}
-                >
-                  <Text
-                    style={[
-                      styles.priorityFlag,
-                      { color: priorityColors[value] },
-                    ]}
-                  >
-                    ⚑
-                  </Text>
-
-                  <Text style={styles.priorityText}>
-                    Prioridade {value}
-                  </Text>
-                </Pressable>
-              ))}
+              <PriorityOptions onSelect={handleSelectPriority} />
             </View>
           )}
         </View>
@@ -329,23 +305,6 @@ const styles = StyleSheet.create({
     bottom: 88,
     left: 22,
     width: 245,
-    backgroundColor: '#303030',
-    borderRadius: 14,
-    paddingVertical: 8,
     elevation: 15,
-  },
-  priorityOption: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 18,
-    paddingVertical: 14,
-    gap: 15,
-  },
-  priorityFlag: {
-    fontSize: 23,
-  },
-  priorityText: {
-    color: '#FFFFFF',
-    fontSize: 16,
   },
 });
